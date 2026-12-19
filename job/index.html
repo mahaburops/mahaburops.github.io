@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সরকারি চাকরি</title>
+<meta name="theme-color" content="#00875a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300875a'/%3E%3Cg fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='6' y='11' width='20' height='14' rx='3'/%3E%3Cpath d='M12 11V8h8v3M6 17h20'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  // page load er age theme boshay, jate flash na kore
+  let theme;
+  try { theme = localStorage.getItem("theme"); } catch (e) {}
+  document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+<style>
+  :root { --bg: #f4f7f6; --card: #ffffff; --text: #10201b; --muted: #5d6f69; --line: #e3ebe8; --brand: #00875a; --on-brand: #ffffff; --soft: #e4f5ee; --shadow: 0 6px 24px rgba(16,32,27,.07); }
+  :root[data-theme="dark"] { --bg: #0c1210; --card: #151e1b; --text: #e8f1ee; --muted: #94a8a1; --line: #263430; --brand: #34d399; --on-brand: #06241a; --soft: #16332a; --shadow: 0 6px 24px rgba(0,0,0,.35); }
+  html { scrollbar-gutter: stable; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: "Plus Jakarta Sans", "Anek Bangla", sans-serif; line-height: 1.6; padding: 20px 16px 40px; transition: background .3s, color .3s; }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  a { color: inherit; text-decoration: none; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+  h1 { font-size: 28px; line-height: 1.3; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .sub a { color: var(--brand); font-weight: 600; }
+  #theme { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; display: grid; place-items: center; flex: none; transition: transform .3s; }
+  #theme:hover { transform: rotate(20deg); }
+  #theme .sun, [data-theme="dark"] #theme .moon { display: none; }
+  [data-theme="dark"] #theme .sun { display: block; }
+  .search { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; color: var(--muted); }
+  .search:focus-within { border-color: var(--brand); }
+  #search { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; padding: 13px 0; }
+  #status { color: var(--muted); font-size: 14px; margin: 12px 4px; }
+  .post { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 14px; box-shadow: var(--shadow); animation: up .45s ease both; transition: transform .2s, border-color .2s; }
+  .post:hover { transform: translateY(-3px); border-color: var(--brand); }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .post h2 { font-size: 19px; line-height: 1.4; overflow-wrap: anywhere; }
+  .meta span, .site { display: flex; align-items: center; gap: 7px; }
+  .org { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .logo { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%; overflow: hidden; color: var(--brand); }
+  .logo svg { width: 26px; height: 26px; }
+  .logo img { width: 100%; height: 100%; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 50%; padding: 3px; }
+  .title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .vacancy { flex: none; min-width: 84px; text-align: center; background: var(--soft); color: var(--brand); border-radius: 14px; padding: 8px 12px; }
+  .vacancy b { display: block; font-size: 26px; line-height: 1.2; }
+  .vacancy small { font-size: 13px; font-weight: 600; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .meta b { color: var(--text); font-weight: 600; }
+  .rows { margin-top: 14px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .info { flex: 1 1 260px; min-width: 0; }
+  .row h3 { font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+  .row .meta { margin-top: 6px; font-size: 13px; }
+  .count { background: var(--soft); color: var(--brand); border-radius: 10px; padding: 4px 12px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .count b { font-size: 18px; }
+  .row .btn { font-size: 14px; padding: 7px 14px; }
+  .bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .site { color: var(--muted); font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+  .site:hover { color: var(--brand); }
+  .btn, #more { display: inline-flex; align-items: center; gap: 8px; background: var(--brand); color: var(--on-brand); border: 0; border-radius: 12px; padding: 9px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+  .btn { margin-left: auto; }
+  #more { display: flex; margin: 22px auto 0; padding: 11px 26px; }
+  #more[hidden] { display: none; }
+  #more:disabled { opacity: .7; cursor: wait; }
+  #more.busy svg { animation: spin .8s linear infinite; }
+  .skeleton { display: inline-block; width: 42px; height: 14px; border-radius: 6px; vertical-align: middle; background: linear-gradient(90deg, var(--line) 25%, var(--card) 50%, var(--line) 75%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+  .tools { display: flex; gap: 8px; flex: none; }
+  .round { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; display: grid; place-items: center; flex: none; }
+  .round.on { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+  [hidden] { display: none !important; }
+  .banner { background: var(--soft); color: var(--brand); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; margin-top: 12px; padding-bottom: 2px; }
+  .chip { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px; padding: 7px 15px; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .chip.on { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+  .tag { display: inline-block; border-radius: 6px; padding: 0 8px; margin-left: 8px; font-size: 12px; font-weight: 600; background: var(--brand); color: var(--on-brand); vertical-align: middle; }
+  .left { font-weight: 600; color: var(--brand); }
+  .left.urgent { color: #d9480f; }
+  .row.expired { opacity: .55; }
+  .actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .actions .btn { margin-left: 0; }
+  .act { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+  .act:hover { color: var(--brand); border-color: var(--brand); }
+  .act.on { color: var(--brand); border-color: var(--brand); }
+  .act.on svg { fill: currentColor; }
+  #toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--text); color: var(--bg); border-radius: 12px; padding: 10px 18px; font-size: 14px; width: max-content; max-width: calc(100% - 32px); z-index: 2; }
+  #top { position: fixed; right: 16px; bottom: 20px; box-shadow: var(--shadow); z-index: 1; }
+  #top svg { transform: rotate(-90deg); }
+  @keyframes up { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  @media (max-width: 480px) { h1 { font-size: 23px; } .post { padding: 16px; } .post h2 { font-size: 17px; } .vacancy { min-width: 70px; } .logo { width: 42px; height: 42px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-org" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5l7-2v18M19 21V9l-7-2M8 9h1M8 13h1M8 17h1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v4h-4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 8 2 8H4s2-2 2-8M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="17" cy="6" r="3"/><circle cx="17" cy="18" r="3"/><path d="m8.700 10.700 5.600-3.200M8.700 13.300l5.600 3.200"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>সরকারি চাকরি</h1>
+      <p class="sub">তথ্যসূত্র: <a href="https://alljobs.teletalk.com.bd" target="_blank" rel="noopener">alljobs.teletalk.com.bd</a></p>
+    </div>
+    <div class="tools">
+    <button id="install" class="round" type="button" aria-label="অ্যাপ ইনস্টল করুন" title="অ্যাপ ইনস্টল করুন" hidden><svg><use href="#i-download"/></svg></button>
+    <button id="bell" class="round" type="button" aria-label="নোটিফিকেশন" title="নোটিফিকেশন" aria-pressed="false" hidden><svg><use href="#i-bell"/></svg></button>
+    <button id="theme" type="button" aria-label="ডার্ক বা লাইট মোড">
+      <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500 19 19M19 5l-1.5 1.5M6.500 17.500 5 19"/></svg>
+    </button>
+    </div>
+  </header>
+
+  <p id="offline" class="banner" hidden></p>
+
+  <label class="search">
+    <svg><use href="#i-search"/></svg>
+    <input id="search" type="search" placeholder="পদ বা প্রতিষ্ঠানের নাম লিখুন...">
+  </label>
+  <nav class="chips" id="chips">
+    <button type="button" class="chip on" data-filter="all">সব</button>
+    <button type="button" class="chip" data-filter="new">নতুন</button>
+    <button type="button" class="chip" data-filter="soon">শীঘ্রই শেষ</button>
+    <button type="button" class="chip" data-filter="saved">সেভ করা</button>
+  </nav>
+  <p id="status">লোড হচ্ছে...</p>
+  <div id="list"></div>
+  <button id="more" type="button" hidden><svg><use href="#i-loader"/></svg><span>আরও দেখুন</span></button>
+</div>
+<button id="top" class="round" type="button" aria-label="উপরে যান" hidden><svg><use href="#i-arrow"/></svg></button>
+<div id="toast" role="status" hidden></div>
+
+<script>
+const WORKER_URL = "https://job.mshare.workers.dev";
+const PER_PAGE = 6;              // ekbare koyta protishthan dekhabe
+const SOON_DAYS = 7;             // "shighroi shesh" mane koto din
+const NEW_MS = 48 * 3600 * 1000; // koto khon "notun" thakbe
+const FRESH_MS = 6 * 3600 * 1000; // details koto khon por abar anbe
+
+const $ = id => document.getElementById(id);
+const list = $("list"), more = $("more"), search = $("search"), status = $("status");
+
+// localStorage bondho ba bhora thakleo app cholbe
+const store = {
+  get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (e) { return fallback; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+};
+
+let orgs = [], found = [], shown = 0, run = 0;
+let filter = new URLSearchParams(location.search).get("filter") === "new" ? "new" : "all";
+const saved = new Set(store.get("saved", []));
+let cache = store.get("details", {}); // id -> { d, at }
+let seen = store.get("seen", null);   // id -> prothom kokhon dekha
+
+const bn = n => Number(n).toLocaleString("bn-BD");
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function icon(name) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  const use = document.createElementNS(ns, "use");
+  use.setAttribute("href", "#i-" + name);
+  svg.append(use);
+  return svg;
+}
+
+function link(url, text, className) {
+  const a = el("a", className, text);
+  a.href = url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  return a;
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+  if (!value || isNaN(date)) return "—";
+  return date.toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Dhaka" });
+}
+
+// Dhaka-r tarikh "2026-12-31" akare
+function dhakaDay(value) {
+  const date = new Date(value);
+  return !value || isNaN(date) ? null : date.toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
+}
+
+// shesh tarikh porjonto koto din (ajke hole 0)
+function daysLeft(post) {
+  const end = dhakaDay(post.details?.deadline);
+  return end ? Math.round((Date.parse(end) - Date.parse(dhakaDay(Date.now()))) / 864e5) : null;
+}
+
+const isNew = post => seen?.[post.id] > 0 && Date.now() - seen[post.id] < NEW_MS;
+const waiting = () => el("span", "skeleton");
+
+// protishthan er logo: paoa gele ikon er jaygay dekhabe, na hole/load na hole ikon e thakbe
+function setLogo(org) {
+  const box = org.logoBox;
+  const url = org.logo || org.posts.find(p => p.details?.logo)?.details.logo;
+  if (!box || !/^https:\/\//i.test(url || "") || box.dataset.src === url) return;
+  box.dataset.src = url;
+  const img = new Image();
+  img.alt = "";
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
+  img.onload = () => { if (box.dataset.src === url) box.replaceChildren(img); };
+  img.src = url;
+}
+
+let toastTimer;
+function toast(text) {
+  $("toast").textContent = text;
+  $("toast").hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $("toast").hidden = true; }, 3000);
+}
+
+// protishthan er mot shunyopod
+function fillTotal(org) {
+  const loading = org.visible.some(p => p.details === undefined);
+  const complete = org.visible.every(p => p.details?.vacancy != null);
+  const b = el("b");
+  b.append(loading ? waiting() : complete ? bn(org.visible.reduce((sum, p) => sum + p.details.vacancy, 0)) : "—");
+  org.badge.replaceChildren(b, el("small", "", "মোট শূন্যপদ"));
+}
+
+// ekta post er shunyopod, tarikh ar koto din baki
+function fill(post) {
+  if (!post.row) return;
+  const d = post.details;
+  if (post.org) setLogo(post.org);
+  post.apply.href = d?.apply || post.link; // apply link na thakle Alljobs page
+  post.pdf.hidden = !d?.pdf; // PDF na thakle icon dekhabe na
+  if (d?.pdf) post.pdf.href = d.pdf;
+  const value = text => d === undefined ? waiting() : document.createTextNode(text);
+
+  const count = el("b");
+  count.append(value(d?.vacancy == null ? "—" : bn(d.vacancy)));
+  post.count.replaceChildren(count, " শূন্যপদ");
+
+  post.meta.replaceChildren(...[["clock", "শেষ তারিখ", d?.deadline], ["calendar", "প্রকাশ", d?.published]].map(([name, label, date]) => {
+    const span = el("span", "", label + ": ");
+    const b = el("b");
+    b.append(value(formatDate(date)));
+    span.prepend(icon(name));
+    span.append(b);
+    return span;
+  }));
+
+  const left = daysLeft(post);
+  if (left !== null) {
+    const text = left < 0 ? "আবেদনের সময় শেষ" : left === 0 ? "আজই শেষ দিন" : "আর " + bn(left) + " দিন বাকি";
+    post.meta.append(el("span", left <= 3 ? "left urgent" : "left", text));
+  }
+  post.row.classList.toggle("expired", left !== null && left < 0);
+}
+
+function action(name, label, onClick) {
+  const button = el("button", "act");
+  button.type = "button";
+  button.title = label;
+  button.setAttribute("aria-label", label);
+  button.append(icon(name));
+  button.addEventListener("click", () => onClick(button));
+  return button;
+}
+
+function toggleSave(post, button) {
+  saved.has(post.id) ? saved.delete(post.id) : saved.add(post.id);
+  store.set("saved", [...saved]);
+  button.classList.toggle("on", saved.has(post.id));
+  button.setAttribute("aria-pressed", saved.has(post.id));
+  toast(saved.has(post.id) ? "সেভ হয়েছে" : "সেভ থেকে সরানো হয়েছে");
+}
+
+async function share(post, org) {
+  const data = { title: post.title, text: post.title + " — " + org.name, url: post.link };
+  try {
+    if (navigator.share) return await navigator.share(data);
+    await navigator.clipboard.writeText(data.text + "\n" + data.url);
+    toast("লিংক কপি হয়েছে");
+  } catch (err) {
+    if (err.name !== "AbortError") toast("শেয়ার করা যায়নি");
+  }
+}
+
+function row(post, org) {
+  const div = el("div", "row");
+  const info = el("div", "info");
+  const title = el("h3");
+  title.append(link(post.link, post.title));
+  if (isNew(post)) title.append(el("span", "tag", "নতুন"));
+  post.meta = el("div", "meta");
+  info.append(title, post.meta);
+
+  post.count = el("span", "count");
+  const actions = el("div", "actions");
+  const save = action("save", "সেভ করুন", button => toggleSave(post, button));
+  save.classList.toggle("on", saved.has(post.id));
+  save.setAttribute("aria-pressed", saved.has(post.id));
+  const apply = link(post.link, "আবেদন", "btn");
+  apply.append(icon("arrow"));
+  post.apply = apply;
+  const pdf = link("", "", "act");
+  pdf.title = "বিজ্ঞাপন (PDF)";
+  pdf.setAttribute("aria-label", pdf.title);
+  pdf.append(icon("pdf"));
+  post.pdf = pdf;
+  actions.append(save, action("share", "শেয়ার করুন", () => share(post, org)), pdf, apply);
+  post.row = div;
+  fill(post);
+  div.append(info, post.count, actions);
+  return div;
+}
+
+function card(org, index) {
+  const article = el("article", "post");
+  article.style.animationDelay = index * 60 + "ms";
+
+  const title = el("div", "title");
+  const logo = el("div", "logo");
+  logo.append(icon("org"));
+  org.logoBox = logo;
+  setLogo(org);
+  const name = el("div");
+  name.append(el("h2", "", org.name), el("div", "org", bn(org.visible.length) + "টি পদ"));
+  title.append(logo, name);
+
+  org.badge = el("div", "vacancy");
+  const head = el("div", "head");
+  head.append(title, org.badge);
+
+  const rows = el("div", "rows");
+  rows.append(...org.visible.map(p => row(p, org)));
+  fillTotal(org);
+  article.append(head, rows);
+
+  if (/^https?:\/\//i.test(org.website)) {
+    const bottom = el("div", "bottom");
+    const site = link(org.website, "ওয়েবসাইট", "site");
+    site.prepend(icon("globe"));
+    bottom.append(site);
+    article.append(bottom);
+  }
+  return article;
+}
+
+async function fetchPart(part) {
+  let data = {};
+  try {
+    const url = new URL(WORKER_URL);
+    url.searchParams.set("ids", part.map(p => p.id).join(","));
+    data = await (await fetch(url, { cache: "no-cache" })).json();
+  } catch (err) {
+    console.error(err);
+  }
+  part.forEach(p => {
+    // purono Worker hole shudhu vacancy pabe
+    const d = data.details?.[p.id] || (data.vacancies?.[p.id] != null ? { vacancy: data.vacancies[p.id] } : null);
+    if (d) {
+      p.details = d;
+      cache[p.id] = { d, at: Date.now() };
+    } else if (p.details === undefined) {
+      p.details = null; // anek shomoy fail hole ager data thekei jay
+    }
+    p.pending = null;
+    fill(p);
+  });
+}
+
+async function loadDetails(items) {
+  const stale = items.filter(p => !p.pending && (cache[p.id]?.d?.pdf === undefined || cache[p.id]?.d?.logo === undefined || !(Date.now() - cache[p.id]?.at < FRESH_MS)));
+  // Worker ekbare 40 ta post er beshi ney na
+  for (let i = 0; i < stale.length; i += 40) {
+    const part = stale.slice(i, i + 40);
+    const job = fetchPart(part);
+    part.forEach(p => { p.pending = job; });
+  }
+  await Promise.all(items.map(p => p.pending));
+  store.set("details", cache);
+}
+
+// porer protishthan gulo niche jog kore
+async function showNext() {
+  const mine = run;
+  const next = found.slice(shown, shown + PER_PAGE);
+  shown += next.length;
+  list.append(...next.map(card));
+  more.hidden = shown >= found.length;
+
+  more.disabled = true;
+  more.classList.add("busy");
+  more.querySelector("span").textContent = "লোড হচ্ছে...";
+  await loadDetails(next.flatMap(o => o.visible));
+  next.forEach(fillTotal);
+  if (mine !== run) return;
+  more.disabled = false;
+  more.classList.remove("busy");
+  more.querySelector("span").textContent = "আরও দেখুন";
+}
+
+const matches = {
+  all: () => true,
+  new: isNew,
+  saved: p => saved.has(p.id),
+  soon: p => { const left = daysLeft(p); return left !== null && left >= 0 && left <= SOON_DAYS; }
+};
+
+async function render() {
+  const mine = ++run;
+  const q = search.value.trim().toLowerCase();
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.filter === filter));
+
+  // shesh tarikh diye filter korte hole shob post er details lage
+  if (filter === "soon") {
+    list.replaceChildren();
+    more.hidden = true;
+    status.textContent = "শেষ তারিখ যাচাই হচ্ছে...";
+    await loadDetails(orgs.flatMap(o => o.posts));
+    if (mine !== run) return;
+  }
+
+  found = orgs.filter(o => [o.name, ...o.posts.map(p => p.title)].join(" ").toLowerCase().includes(q));
+  found.forEach(o => { o.visible = o.posts.filter(matches[filter]); });
+  found = found.filter(o => o.visible.length);
+  if (filter === "soon") {
+    const nearest = o => Math.min(...o.visible.map(daysLeft));
+    found.sort((a, b) => nearest(a) - nearest(b));
+  }
+  shown = 0;
+  list.replaceChildren();
+  status.textContent = found.length ? "মোট " + bn(found.length) + "টি প্রতিষ্ঠান, " + bn(found.reduce((sum, o) => sum + o.visible.length, 0)) + "টি পদ" : "কিছু পাওয়া যায়নি।";
+  showNext();
+}
+
+function use(data) {
+  // ek protishthan er shob post ek shathe
+  const groups = new Map();
+  data.organizations.forEach(o => {
+    if (!groups.has(o.name)) groups.set(o.name, { name: o.name, website: o.website || "", logo: "", posts: [] });
+    const group = groups.get(o.name);
+    if (!group.logo && o.logo) group.logo = o.logo;
+    group.posts.push(...o.openings.map(job => {
+      const id = new URL(job.link).searchParams.get("jobId");
+      return { id, title: job.title, link: job.link, details: cache[id]?.d, org: group };
+    }));
+  });
+  orgs = [...groups.values()].filter(o => o.posts.length);
+  const newest = o => Math.max(...o.posts.map(p => p.id));
+  orgs.sort((a, b) => newest(b) - newest(a)); // notun circular age
+
+  // prothom bar kono kichu "notun" na
+  const first = !seen, next = {};
+  orgs.forEach(o => o.posts.forEach(p => { next[p.id] = first ? 0 : seen[p.id] ?? Date.now(); }));
+  if (orgs.length) {
+    seen = next;
+    store.set("seen", seen);
+    cache = Object.fromEntries(Object.entries(cache).filter(([id]) => id in next)); // purono data muche fela
+  }
+  render();
+}
+
+function showOffline(at) {
+  const when = at ? new Date(at).toLocaleString("bn-BD", { day: "numeric", month: "long", hour: "numeric", minute: "2-digit", timeZone: "Asia/Dhaka" }) : "";
+  $("offline").textContent = "অফলাইন: আগে সেভ করা তালিকা দেখাচ্ছে" + (when ? " (" + when + ")" : "");
+  $("offline").hidden = false;
+}
+
+let loadedAt = 0;
+async function load() {
+  try {
+    const res = await fetch(WORKER_URL, { cache: "no-cache" });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    loadedAt = Date.now();
+    store.set("jobs", { data, at: loadedAt });
+    $("offline").hidden = true;
+    use(data);
+    // offline er jonno baki post er details o ene rakha
+    loadDetails(orgs.flatMap(o => o.posts)).then(() => found.slice(0, shown).forEach(fillTotal));
+  } catch (err) {
+    console.error(err);
+    const old = store.get("jobs", null);
+    if (old) {
+      showOffline(old.at);
+      if (!orgs.length) use(old.data);
+    } else {
+      status.textContent = "ডেটা লোড হয়নি। ইন্টারনেট সংযোগ দেখে পেজটি রিলোড করুন।";
+    }
+  }
+}
+
+// ---- install ----
+let installEvent;
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+if (ios && !standalone) $("install").hidden = false;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvent = e; $("install").hidden = false; });
+addEventListener("appinstalled", () => { $("install").hidden = true; });
+$("install").addEventListener("click", async () => {
+  if (!installEvent) return toast("Safari-র Share বাটন থেকে “Add to Home Screen” চাপুন");
+  installEvent.prompt();
+  await installEvent.userChoice;
+  installEvent = null;
+  $("install").hidden = true;
+});
+
+// ---- notification ----
+const toBytes = text => Uint8Array.from(atob(text.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+
+async function send(path, subscription) {
+  const res = await fetch(WORKER_URL + path, { method: "POST", body: JSON.stringify({ endpoint: subscription.endpoint }) });
+  if (!res.ok) throw new Error("Worker status " + res.status);
+}
+
+function setBell(on) {
+  $("bell").classList.toggle("on", on);
+  $("bell").setAttribute("aria-pressed", on);
+  $("bell").title = on ? "নোটিফিকেশন চালু আছে" : "নোটিফিকেশন চালু করুন";
+}
+
+async function setupPush() {
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
+  const { key } = await (await fetch(WORKER_URL + "/push-key")).json();
+  if (!key) return; // Worker e ekhono push setup hoyni
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  setBell(!!sub);
+  if (sub) send("/subscribe", sub).catch(console.error);
+  $("bell").hidden = false;
+
+  $("bell").addEventListener("click", async () => {
+    $("bell").disabled = true;
+    try {
+      if (sub) {
+        await send("/unsubscribe", sub);
+        await sub.unsubscribe();
+        sub = null;
+        toast("নোটিফিকেশন বন্ধ হয়েছে");
+      } else if (await Notification.requestPermission() !== "granted") {
+        toast("ব্রাউজার সেটিংস থেকে নোটিফিকেশন অনুমতি দিন");
+      } else {
+        const fresh = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toBytes(key) });
+        await send("/subscribe", fresh).catch(async err => { await fresh.unsubscribe(); throw err; });
+        sub = fresh;
+        toast("নতুন চাকরি এলে জানানো হবে");
+      }
+    } catch (err) {
+      console.error(err);
+      toast("হয়নি। আবার চেষ্টা করুন।");
+    }
+    setBell(!!sub);
+    $("bell").disabled = false;
+  });
+}
+
+// ---- events ----
+let timer;
+search.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => orgs.length && render(), 300); });
+more.addEventListener("click", showNext);
+$("chips").addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  filter = chip.dataset.filter;
+  if (orgs.length) render();
+});
+$("theme").addEventListener("click", () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem("theme", theme); } catch (e) {}
+});
+$("top").addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+addEventListener("scroll", () => { $("top").hidden = scrollY < 600; }, { passive: true });
+addEventListener("online", load);
+addEventListener("offline", () => showOffline(store.get("jobs", null)?.at));
+// app e fire ashle purono hole abar load
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && Date.now() - loadedAt > 15 * 60 * 1000) load();
+});
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(console.error);
+load();
+setupPush().catch(console.error);
+</script>
+</body>
+</html>
